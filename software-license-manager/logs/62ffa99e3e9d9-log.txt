@@ -1,0 +1,603 @@
+[08/19/2022 3:17 PM] - -------- Log File Reset --------
+[08/25/2022 3:18 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/26/2022 2:51 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:51 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:51 AM] - SUCCESS : License key: WING-6305-CB14-4CE9-84BI Domain: localhost
+[08/26/2022 2:51 AM] - SUCCESS : API Response - Result: error Message: License key already in use on localhost
+[08/26/2022 2:33 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:33 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:33 PM] - SUCCESS : License key: 62ffabdc9a85101 Domain: localhost/fdcodestudio/felbee
+[08/26/2022 2:33 PM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[08/26/2022 2:33 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:33 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:33 PM] - SUCCESS : License key: 62ffabdc9a85101 Domain: localhost/fdcodestudio/felbee
+[08/26/2022 2:33 PM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[08/26/2022 2:33 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:33 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:33 PM] - SUCCESS : License key: WING-6305-CB14-4CE9-84BI0 Domain: localhost/fdcodestudio/felbee
+[08/26/2022 2:33 PM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[08/26/2022 2:36 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:36 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:36 PM] - SUCCESS : License key: 62ffabdc9a85101 Domain: localhost/fdcodestudio/felbee
+[08/26/2022 2:36 PM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[08/26/2022 2:42 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:42 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:42 PM] - SUCCESS : License key: 62ffabdc9a85101 Domain: localhost/fdcodestudio/felbee
+[08/26/2022 2:42 PM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[08/26/2022 2:44 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:44 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:44 PM] - SUCCESS : License key: 62ffabdc9a85101 Domain: $current_domain
+[08/26/2022 2:44 PM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[08/26/2022 2:45 PM] - SUCCESS : API - Request received from IP: 127.0.0.1, Action type: slm_activate
+[08/26/2022 2:45 PM] - SUCCESS : API Response - Result: error Message: Verification API secret key is invalid
+[08/26/2022 2:45 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:45 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:45 PM] - SUCCESS : License key: 62ffabdc9a85101 Domain: $current_domain
+[08/26/2022 2:45 PM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[08/26/2022 2:46 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:46 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:46 PM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[08/26/2022 2:46 PM] - SUCCESS : API Response - Result: error Message: Your License key has expired
+[08/26/2022 2:46 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 2:46 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 2:46 PM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[08/26/2022 2:46 PM] - SUCCESS : Updating license key status to active.
+[08/26/2022 2:46 PM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/26/2022 2:46 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/26/2022 2:46 PM] - SUCCESS : API - license check (slm_check) request received.
+[08/26/2022 2:46 PM] - SUCCESS : License key: 62ffabdc9a851010
+[08/26/2022 2:46 PM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/26/2022 3:42 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/26/2022 3:42 PM] - STATUS : This key (62ffabdc9a851010) has expired. Expiry date: 2022-08-22. Setting license key status to expired.
+[08/26/2022 3:52 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/26/2022 3:52 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/26/2022 3:52 PM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[08/26/2022 3:52 PM] - SUCCESS : Updating license key status to active.
+[08/26/2022 3:52 PM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/26/2022 3:52 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/26/2022 3:52 PM] - SUCCESS : API - license check (slm_check) request received.
+[08/26/2022 3:52 PM] - SUCCESS : License key: 62ffabdc9a851010
+[08/26/2022 3:52 PM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/27/2022 6:22 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/27/2022 6:22 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/27/2022 6:22 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[08/27/2022 6:22 AM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[08/27/2022 6:22 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/27/2022 6:22 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/27/2022 6:22 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/27/2022 6:22 AM] - SUCCESS : API Response - Result: error Message: License key already in use on localhost/fdcodestudio/felbee
+[08/27/2022 6:22 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/27/2022 6:22 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/27/2022 6:22 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/27/2022 6:22 AM] - SUCCESS : Updating license key status to active.
+[08/27/2022 6:22 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/27/2022 6:22 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/27/2022 6:22 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/27/2022 6:22 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/27/2022 6:22 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/27/2022 3:19 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/27/2022 3:19 PM] - STATUS : This key (62ffabdc9a8510100) has expired. Expiry date: 2022-08-22. Setting license key status to expired.
+[08/28/2022 4:01 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/28/2022 4:01 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/28/2022 4:01 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/28/2022 4:01 AM] - SUCCESS : API Response - Result: error Message: Your License key has expired
+[08/28/2022 4:03 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/28/2022 4:03 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/28/2022 4:03 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/28/2022 4:03 AM] - SUCCESS : API Response - Result: error Message: License key already in use on localhost/fdcodestudio/felbee
+[08/28/2022 6:08 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/28/2022 6:08 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/28/2022 6:08 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/28/2022 6:08 AM] - SUCCESS : Updating license key status to active.
+[08/28/2022 6:08 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/28/2022 6:08 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/28/2022 6:08 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/28/2022 6:08 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/28/2022 6:08 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/28/2022 6:14 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/28/2022 6:14 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/28/2022 6:14 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/28/2022 6:14 AM] - SUCCESS : Updating license key status to active.
+[08/28/2022 6:14 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/28/2022 6:14 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/28/2022 6:14 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/28/2022 6:14 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/28/2022 6:14 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/28/2022 10:33 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/28/2022 10:33 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/28/2022 10:33 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/28/2022 10:33 AM] - SUCCESS : Updating license key status to active.
+[08/28/2022 10:33 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/28/2022 10:33 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/28/2022 10:33 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/28/2022 10:33 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/28/2022 10:33 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/28/2022 10:54 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/28/2022 10:54 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/28/2022 10:54 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/28/2022 10:54 AM] - SUCCESS : Updating license key status to active.
+[08/28/2022 10:54 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/28/2022 10:54 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/28/2022 10:54 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/28/2022 10:54 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/28/2022 10:54 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/28/2022 11:27 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/28/2022 11:27 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/28/2022 11:27 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/28/2022 11:27 AM] - SUCCESS : Updating license key status to active.
+[08/28/2022 11:27 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/28/2022 11:27 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/28/2022 11:27 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/28/2022 11:27 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/28/2022 11:27 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/28/2022 3:45 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/29/2022 1:49 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/29/2022 1:49 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/29/2022 1:49 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/29/2022 1:49 AM] - SUCCESS : API Response - Result: error Message: License key already in use on localhost/fdcodestudio/felbee
+[08/29/2022 1:50 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/29/2022 1:50 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/29/2022 1:50 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[08/29/2022 1:50 AM] - SUCCESS : Updating license key status to active.
+[08/29/2022 1:50 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/29/2022 1:50 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/29/2022 1:50 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/29/2022 1:50 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/29/2022 1:50 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/29/2022 2:12 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/29/2022 2:15 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/29/2022 2:18 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/29/2022 2:19 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/29/2022 2:20 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/29/2022 6:51 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/29/2022 6:51 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/29/2022 6:51 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/29/2022 6:51 AM] - SUCCESS : Updating license key status to active.
+[08/29/2022 6:51 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/29/2022 6:51 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/29/2022 6:51 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/29/2022 6:51 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/29/2022 6:51 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/30/2022 1:58 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/30/2022 1:59 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/30/2022 3:08 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/30/2022 3:08 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/30/2022 3:08 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/30/2022 3:08 AM] - SUCCESS : Updating license key status to active.
+[08/30/2022 3:08 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/30/2022 3:08 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/30/2022 3:08 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/30/2022 3:08 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/30/2022 3:08 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/30/2022 4:15 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/30/2022 4:15 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/30/2022 4:15 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/30/2022 4:15 AM] - SUCCESS : Updating license key status to active.
+[08/30/2022 4:15 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/30/2022 4:15 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/30/2022 4:15 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/30/2022 4:15 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/30/2022 4:15 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 7:41 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/31/2022 7:41 AM] - STATUS : This key (62ffabdc9a8510100) has expired. Expiry date: 2022-08-30. Setting license key status to expired.
+[08/31/2022 7:42 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[08/31/2022 7:43 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 7:43 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 7:43 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 7:43 AM] - SUCCESS : API Response - Result: error Message: Your License key has expired
+[08/31/2022 7:43 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 7:43 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 7:43 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 7:43 AM] - SUCCESS : API Response - Result: error Message: Your License key has expired
+[08/31/2022 7:47 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 7:47 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 7:47 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 7:47 AM] - SUCCESS : API Response - Result: error Message: Your License key has expired
+[08/31/2022 7:48 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 7:48 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 7:48 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 7:48 AM] - SUCCESS : API Response - Result: error Message: Your License key has expired
+[08/31/2022 7:48 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 7:48 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 7:48 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 7:48 AM] - SUCCESS : API Response - Result: error Message: Your License key has expired
+[08/31/2022 7:49 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 7:49 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 7:49 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 7:49 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 7:49 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 7:49 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 7:49 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 7:49 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 7:49 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 7:51 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 7:51 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 7:51 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 7:51 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 7:51 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 7:51 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 7:51 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 7:51 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 7:51 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 8:07 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 8:07 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 8:07 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 8:07 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 8:07 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 8:07 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 8:07 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 8:07 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 8:07 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 8:10 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 8:10 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 8:10 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 8:10 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 8:10 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 8:10 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 8:10 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 8:10 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 8:10 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 8:18 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 8:18 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 8:18 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 8:18 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 8:18 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 8:18 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 8:18 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 8:18 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 8:18 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 8:19 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 8:19 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 8:19 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 8:19 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 8:19 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 8:19 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 8:19 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 8:19 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 8:19 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 8:21 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 8:21 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 8:21 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 8:21 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 8:21 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 8:21 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 8:21 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 8:21 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 8:21 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 8:25 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 8:25 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 8:25 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 8:25 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 8:25 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 8:25 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 8:25 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 8:25 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 8:25 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[08/31/2022 8:28 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[08/31/2022 8:28 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[08/31/2022 8:28 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/company-profile
+[08/31/2022 8:28 AM] - SUCCESS : Updating license key status to active.
+[08/31/2022 8:28 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[08/31/2022 8:28 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[08/31/2022 8:28 AM] - SUCCESS : API - license check (slm_check) request received.
+[08/31/2022 8:28 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[08/31/2022 8:28 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/01/2022 5:40 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/01/2022 9:03 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/01/2022 9:03 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/01/2022 9:03 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[09/01/2022 9:03 AM] - SUCCESS : Updating license key status to active.
+[09/01/2022 9:03 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/01/2022 9:03 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/01/2022 9:03 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/01/2022 9:03 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/01/2022 9:03 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/01/2022 9:09 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/01/2022 9:09 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/01/2022 9:09 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[09/01/2022 9:09 AM] - SUCCESS : Updating license key status to active.
+[09/01/2022 9:09 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/01/2022 9:12 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/01/2022 9:12 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/01/2022 9:12 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[09/01/2022 9:12 AM] - SUCCESS : API Response - Result: error Message: License key already in use on localhost/fdcodestudio/felbee
+[09/01/2022 9:14 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/01/2022 9:14 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/01/2022 9:14 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[09/01/2022 9:14 AM] - SUCCESS : Updating license key status to active.
+[09/01/2022 9:14 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/01/2022 9:14 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/01/2022 9:14 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/01/2022 9:14 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/01/2022 9:14 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/01/2022 9:18 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/01/2022 9:18 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/01/2022 9:18 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[09/01/2022 9:18 AM] - SUCCESS : Updating license key status to active.
+[09/01/2022 9:18 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/01/2022 9:18 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/01/2022 9:18 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/01/2022 9:18 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/01/2022 9:18 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/01/2022 10:26 AM] - SUCCESS : API - Request received from IP: 127.0.0.1, Action type: slm_check
+[09/01/2022 10:26 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/01/2022 10:26 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/01/2022 10:26 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/01/2022 10:26 AM] - SUCCESS : API - Request received from IP: 127.0.0.1, Action type: slm_check
+[09/01/2022 10:26 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/01/2022 10:26 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/01/2022 10:26 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/02/2022 1:49 AM] - SUCCESS : API - Request received from IP: 127.0.0.1, Action type: slm_check
+[09/02/2022 1:49 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/02/2022 1:49 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/02/2022 1:49 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/02/2022 1:50 AM] - SUCCESS : API - Request received from IP: 127.0.0.1, Action type: slm_check
+[09/02/2022 1:50 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/02/2022 1:50 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/02/2022 1:50 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/02/2022 1:51 AM] - SUCCESS : API - Request received from IP: 127.0.0.1, Action type: slm_check
+[09/02/2022 1:51 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/02/2022 1:51 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/02/2022 1:51 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/02/2022 1:55 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/02/2022 2:10 AM] - SUCCESS : API - Request received from IP: 127.0.0.1, Action type: slm_check
+[09/02/2022 2:10 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/02/2022 2:10 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/02/2022 2:10 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/02/2022 2:27 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/02/2022 2:27 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/02/2022 2:27 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[09/02/2022 2:27 AM] - SUCCESS : Updating license key status to active.
+[09/02/2022 2:27 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/02/2022 2:27 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/02/2022 2:27 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/02/2022 2:27 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/02/2022 2:27 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/02/2022 2:34 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/02/2022 2:34 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/02/2022 2:34 AM] - SUCCESS : License key: 62ffabdc9a8510100 Domain: localhost/fdcodestudio/felbee
+[09/02/2022 2:34 AM] - SUCCESS : Updating license key status to active.
+[09/02/2022 2:34 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/02/2022 2:34 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/02/2022 2:34 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/02/2022 2:34 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/02/2022 2:34 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 10:17 AM] - SUCCESS : API - Request received from IP: 127.0.0.1, Action type: slm_check
+[09/05/2022 10:17 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 10:17 AM] - SUCCESS : License key: 62ffabdc9a8510100
+[09/05/2022 10:17 AM] - SUCCESS : API Response - Result: error Message: Invalid license key
+[09/05/2022 10:18 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 10:18 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 10:18 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 10:18 AM] - SUCCESS : API Response - Result: error Message: License key already in use on localhost/fdcodestudio/felbee
+[09/05/2022 10:20 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 10:20 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 10:20 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 10:20 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 10:20 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 10:20 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 10:20 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 10:20 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 10:20 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 10:20 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 10:20 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 10:20 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 10:20 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 10:20 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 10:20 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 10:20 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 10:20 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 10:20 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 10:26 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 10:26 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 10:26 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 10:26 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 10:26 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 10:26 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 10:26 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 10:26 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 10:26 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 10:44 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 10:44 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 10:44 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 10:44 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 10:44 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 10:44 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 10:44 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 10:44 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 10:44 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 10:54 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 10:54 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 10:54 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 10:54 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 10:54 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 10:54 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 10:54 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 10:54 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 10:54 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 10:57 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 10:57 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 10:57 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 10:57 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 10:57 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 10:57 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 10:57 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 10:57 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 10:57 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 11:16 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 11:16 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 11:16 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 11:16 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 11:16 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 11:16 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 11:16 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 11:16 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 11:16 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 11:17 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 11:17 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 11:17 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 11:17 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 11:17 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 11:17 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 11:17 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 11:17 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 11:17 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/05/2022 11:20 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/05/2022 11:20 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/05/2022 11:20 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/05/2022 11:20 AM] - SUCCESS : Updating license key status to active.
+[09/05/2022 11:20 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/05/2022 11:20 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/05/2022 11:20 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/05/2022 11:20 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/05/2022 11:20 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/06/2022 4:11 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/06/2022 4:11 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/06/2022 4:11 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/06/2022 4:11 AM] - SUCCESS : Updating license key status to active.
+[09/06/2022 4:11 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/06/2022 4:11 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/06/2022 4:11 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/06/2022 4:11 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/06/2022 4:11 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/06/2022 4:22 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/06/2022 4:22 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/06/2022 4:22 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/06/2022 4:22 AM] - SUCCESS : Updating license key status to active.
+[09/06/2022 4:22 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/06/2022 4:22 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/06/2022 4:22 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/06/2022 4:22 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/06/2022 4:22 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/06/2022 5:24 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/06/2022 5:24 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/06/2022 5:24 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/06/2022 5:24 AM] - SUCCESS : Updating license key status to active.
+[09/06/2022 5:24 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/06/2022 5:24 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/06/2022 5:24 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/06/2022 5:24 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/06/2022 5:24 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/06/2022 2:25 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/06/2022 2:25 PM] - STATUS : This key (62ffabdc9a851010) has expired. Expiry date: 2021-09-20. Setting license key status to expired.
+[09/06/2022 2:25 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/07/2022 2:25 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/08/2022 2:25 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/09/2022 4:23 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/09/2022 4:23 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/09/2022 4:23 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/09/2022 4:23 AM] - SUCCESS : API Response - Result: error Message: License key already in use on localhost/fdcodestudio/felbee
+[09/09/2022 4:48 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/09/2022 4:48 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/09/2022 4:48 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/09/2022 4:48 AM] - SUCCESS : Updating license key status to active.
+[09/09/2022 4:48 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/09/2022 4:48 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/09/2022 4:48 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/09/2022 4:48 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/09/2022 4:48 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/09/2022 2:33 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/13/2022 1:27 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/13/2022 2:19 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/13/2022 2:19 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/13/2022 2:19 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/13/2022 2:19 AM] - SUCCESS : API Response - Result: error Message: Your License key is blocked
+[09/13/2022 2:19 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/13/2022 2:19 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/13/2022 2:19 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/13/2022 2:19 AM] - SUCCESS : Updating license key status to active.
+[09/13/2022 2:19 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/13/2022 2:19 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/13/2022 2:19 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/13/2022 2:19 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/13/2022 2:19 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/13/2022 2:21 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/13/2022 2:21 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/13/2022 2:21 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/13/2022 2:21 AM] - SUCCESS : Updating license key status to active.
+[09/13/2022 2:21 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/13/2022 2:21 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/13/2022 2:21 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/13/2022 2:21 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/13/2022 2:21 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/13/2022 2:22 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/13/2022 2:22 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/13/2022 2:22 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/13/2022 2:22 AM] - SUCCESS : Updating license key status to active.
+[09/13/2022 2:22 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/13/2022 2:22 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/13/2022 2:22 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/13/2022 2:22 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/13/2022 2:22 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/13/2022 2:30 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/13/2022 2:30 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/13/2022 2:30 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/13/2022 2:30 AM] - SUCCESS : Updating license key status to active.
+[09/13/2022 2:30 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/13/2022 2:30 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/13/2022 2:30 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/13/2022 2:30 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/13/2022 2:30 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/13/2022 2:31 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/13/2022 2:31 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/13/2022 2:31 AM] - SUCCESS : License key: 6304e175e8b7d Domain: localhost/fdcodestudio/felbee
+[09/13/2022 2:31 AM] - SUCCESS : Updating license key status to active.
+[09/13/2022 2:31 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/13/2022 2:31 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/13/2022 2:31 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/13/2022 2:31 AM] - SUCCESS : License key: 6304e175e8b7d
+[09/13/2022 2:31 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/13/2022 6:00 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/13/2022 6:00 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/13/2022 6:00 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/13/2022 6:00 AM] - SUCCESS : API Response - Result: error Message: Your License key is blocked
+[09/13/2022 6:45 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/13/2022 6:45 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/13/2022 6:45 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/13/2022 6:45 AM] - SUCCESS : Updating license key status to active.
+[09/13/2022 6:45 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/13/2022 6:45 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/13/2022 6:45 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/13/2022 6:45 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/13/2022 6:45 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/14/2022 2:03 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/14/2022 2:03 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/14/2022 2:06 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/14/2022 2:06 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/14/2022 2:06 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/14/2022 2:06 AM] - SUCCESS : Updating license key status to active.
+[09/14/2022 2:06 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/14/2022 2:06 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/14/2022 2:06 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/14/2022 2:06 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/14/2022 2:06 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/14/2022 2:13 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/14/2022 2:13 AM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/14/2022 2:13 AM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/14/2022 2:13 AM] - SUCCESS : Updating license key status to active.
+[09/14/2022 2:13 AM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/14/2022 2:13 AM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/14/2022 2:13 AM] - SUCCESS : API - license check (slm_check) request received.
+[09/14/2022 2:13 AM] - SUCCESS : License key: 62ffabdc9a851010
+[09/14/2022 2:13 AM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
+[09/15/2022 2:26 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/18/2022 2:47 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/18/2022 2:47 AM] - STATUS : This key (62ffabdc9a851010) has expired. Expiry date: 2022-09-15. Setting license key status to expired.
+[09/18/2022 2:25 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/19/2022 3:17 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/22/2022 1:20 AM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/23/2022 2:21 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/23/2022 2:26 PM] - STATUS : SLM daily cronjob - auto expiry of license key is enabled.
+[09/23/2022 2:49 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/23/2022 2:49 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/23/2022 2:49 PM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/23/2022 2:49 PM] - SUCCESS : API Response - Result: error Message: Your License key has expired
+[09/23/2022 2:49 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_activate
+[09/23/2022 2:49 PM] - SUCCESS : API - license activation (slm_activate) request received.
+[09/23/2022 2:49 PM] - SUCCESS : License key: 62ffabdc9a851010 Domain: localhost/fdcodestudio/felbee
+[09/23/2022 2:49 PM] - SUCCESS : Updating license key status to active.
+[09/23/2022 2:49 PM] - SUCCESS : API Response - Result: success Message: License key activated
+[09/23/2022 2:49 PM] - SUCCESS : API - Request received from IP: ::1, Action type: slm_check
+[09/23/2022 2:49 PM] - SUCCESS : API - license check (slm_check) request received.
+[09/23/2022 2:49 PM] - SUCCESS : License key: 62ffabdc9a851010
+[09/23/2022 2:49 PM] - SUCCESS : API Response - Result: success Message: License key details retrieved.
