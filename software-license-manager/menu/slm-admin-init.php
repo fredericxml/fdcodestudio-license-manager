@@ -1,5 +1,11 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /*
  * This file only gets included if "is_admin()" check is true.
  * Admin menu rendering code goes in this file.

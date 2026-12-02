@@ -1,6 +1,15 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 function lic_mgr_integration_help_menu() {
+	if ( ! current_user_can( SLM_MANAGEMENT_PERMISSION ) ) {
+		wp_die( esc_html__( 'Permission denied.', 'slm' ) );
+	}
 	?>
 	<style type="text/css">
 	.lic_mgr_code{border:1px solid #C2D7EF; background-color:#E2EDFF; margin:10px 0; padding:10px; width:800px; font-family:"Consolas","Bitstream Vera Sans Mono","Courier New",Courier,monospace !important; font-size:13px;}

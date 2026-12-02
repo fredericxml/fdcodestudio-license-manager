@@ -3,10 +3,13 @@
 Plugin Name: Software License Manager
 Version: 4.5.3
 Plugin URI: https://www.tipsandtricks-hq.com/software-license-manager-plugin-for-wordpress
+Update URI: https://github.com/fredericxml/winterglow-license-manager
 Author: Tips and Tricks HQ
 Author URI: https://www.tipsandtricks-hq.com/
 Description: Software license management solution for your web applications (WordPress plugins, Themes, PHP based membership script etc.)
 */
+
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; //Exit if accessed directly
@@ -22,7 +25,10 @@ define( 'WP_LICENSE_MANAGER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SLM_SITE_HOME_URL', home_url() );
 define( 'SLM_WP_SITE_URL', site_url() );
 
-require_once 'slm_plugin_core.php';
+// Versioned extension contract for FCoS License Manager.
+define( 'SLM_FLM_HOOK_API_VERSION', 1 );
+
+require_once __DIR__ . '/slm_plugin_core.php';
 
 //Activation handler
 function slm_activate_handler() {

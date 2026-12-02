@@ -7,6 +7,8 @@ Tested up to: 5.9
 Stable tag: 4.5.3
 License: GPLv2 or later
 
+Customized distribution for Winter Glow by FD Code Studio. Based on upstream 4.5.3; see the repository README for the local hook contract and security changes.
+
 Create and manage license keys for your software applications easily
 
 == Description ==
@@ -56,7 +58,7 @@ https://www.tipsandtricks-hq.com/software-license-manager-plugin-for-wordpress
 
 == Changelog ==
 
-= WIP =
+= Historical upstream development note =
 - Added a new action hook for when it receives an activation request for an expired license key (slm_api_listener_slm_activate_key_expired).
 
 = 4.5.3 =

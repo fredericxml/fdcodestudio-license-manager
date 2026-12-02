@@ -1,5 +1,11 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /*
  * This class listens for API query and executes the API requests
  * Available API Actions
@@ -13,13 +19,18 @@ class SLM_API_Listener {
 
 	function __construct() {
 
-		if ( isset( $_REQUEST['slm_action'] ) && isset( $_REQUEST['secret_key'] ) ) {
+		if ( isset( $_REQUEST['slm_action'], $_REQUEST['secret_key'] ) && is_string( $_REQUEST['slm_action'] ) && is_string( $_REQUEST['secret_key'] ) ) {
 
 			//Log debug
 			global $slm_debug_logger;
-			$action_type = sanitize_text_field( $_REQUEST['slm_action'] );
-			$ip_address  = SLM_Utility::get_ip_address();
-			$slm_debug_logger->log_debug( 'API - Request received from IP: ' . $ip_address . ', Action type: ' . $action_type );
+			$slm_debug_logger->log_debug( 'API request received.' );
+
+			// Reject malformed values before any API handler reads them.
+			foreach ( array( 'license_key', 'registered_domain', 'migrate_from', 'item_reference', 'lic_status', 'first_name', 'last_name', 'email', 'company_name', 'txn_id', 'max_allowed_domains', 'date_created', 'date_expiry', 'product_ref', 'subscr_id', 'user_ref' ) as $field ) {
+				if ( isset( $_REQUEST[$field] ) && ! is_string( $_REQUEST[$field] ) ) {
+					SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'Invalid request field.' ) );
+				}
+			}
 
 			//Trigger an action hook
 			do_action( 'slm_api_listener_init' );
@@ -49,16 +60,16 @@ class SLM_API_Listener {
 
 			$fields = array();
 			if ( isset( $_REQUEST['license_key'] ) && ! empty( $_REQUEST['license_key'] ) ) {
-				$fields['license_key'] = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['license_key'] );//Use the key you pass via the request
+				$fields['license_key'] = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['license_key'] ?? '' );//Use the key you pass via the request
 			} else {
-				$fields['license_key'] = uniqid( $lic_key_prefix );//Use random generated key
+				$fields['license_key'] = apply_filters( 'slm_generate_license_key', $lic_key_prefix . bin2hex( random_bytes( 16 ) ) );//Use a random generated key
 			}
 			$fields['lic_status']   = isset( $_REQUEST['lic_status'] ) ? wp_unslash( SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['lic_status'] ) ) : 'pending';
-			$fields['first_name']   = wp_unslash( SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['first_name'] ) );
-			$fields['last_name']    = wp_unslash( SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['last_name'] ) );
-			$fields['email']        = sanitize_email( $_REQUEST['email'] );
+			$fields['first_name']   = wp_unslash( SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['first_name'] ?? '' ) );
+			$fields['last_name']    = wp_unslash( SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['last_name'] ?? '' ) );
+			$fields['email']        = sanitize_email( $_REQUEST['email'] ?? '' );
 			$fields['company_name'] = isset( $_REQUEST['company_name'] ) ? wp_unslash( SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['company_name'] ) ) : '';
-			$fields['txn_id']       = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['txn_id'] );
+			$fields['txn_id']       = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['txn_id'] ?? '' );
 			if ( empty( $_REQUEST['max_allowed_domains'] ) ) {
 				$fields['max_allowed_domains'] = $options['default_max_domains'];
 			} else {
@@ -113,10 +124,13 @@ class SLM_API_Listener {
 			do_action( 'slm_api_listener_slm_activate' );
 
 			$fields                      = array();
-			$fields['lic_key']           = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['license_key'] );
-			$fields['registered_domain'] = trim( wp_unslash( sanitize_text_field( $_REQUEST['registered_domain'] ) ) ); //gethostbyaddr($_SERVER['REMOTE_ADDR']);
-			$fields['item_reference']    = trim( sanitize_text_field( $_REQUEST['item_reference'] ) );
-			$slm_debug_logger->log_debug( 'License key: ' . $fields['lic_key'] . ' Domain: ' . $fields['registered_domain'] );
+			$fields['lic_key']           = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['license_key'] ?? '' );
+			$fields['registered_domain'] = trim( wp_unslash( sanitize_text_field( $_REQUEST['registered_domain'] ?? '' ) ) ); //gethostbyaddr($_SERVER['REMOTE_ADDR']);
+			$fields['item_reference']    = trim( sanitize_text_field( $_REQUEST['item_reference'] ?? '' ) );
+			if ( $fields['registered_domain'] === '' || $fields['lic_key'] === '' ) {
+				SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'License key and registered domain are required.' ) );
+			}
+			$slm_debug_logger->log_debug( 'License request validated.' );
 
 			global $wpdb;
 			$tbl_name  = SLM_TBL_LICENSE_KEYS;
@@ -124,9 +138,15 @@ class SLM_API_Listener {
 			$key       = $fields['lic_key'];
 			$sql_prep1 = $wpdb->prepare( "SELECT * FROM $tbl_name WHERE license_key = %s", $key );
 			$retLic    = $wpdb->get_row( $sql_prep1, OBJECT );
+			if ( $wpdb->last_error ) {
+				SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'License lookup failed.' ) );
+			}
 
 			$sql_prep2   = $wpdb->prepare( "SELECT * FROM $reg_table WHERE lic_key = %s", $key );
 			$reg_domains = $wpdb->get_results( $sql_prep2, OBJECT );
+			if ( $wpdb->last_error || ! is_array( $reg_domains ) ) {
+				SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'Registration lookup failed.' ) );
+			}
 			if ( $retLic ) {
 				if ( $retLic->lic_status == 'blocked' ) {
                                         //Trigger action hook
@@ -153,7 +173,10 @@ class SLM_API_Listener {
 				if ( count( $reg_domains ) < floor( $retLic->max_allowed_domains ) ) {
 					foreach ( $reg_domains as $reg_domain ) {
 						if ( isset( $_REQUEST['migrate_from'] ) && ( trim( $_REQUEST['migrate_from'] ) == $reg_domain->registered_domain ) ) {
-							$wpdb->update( $reg_table, array( 'registered_domain' => $fields['registered_domain'] ), array( 'registered_domain' => trim( sanitize_text_field( $_REQUEST['migrate_from'] ) ) ) );
+							$migrated = $wpdb->update( $reg_table, array( 'registered_domain' => $fields['registered_domain'] ), array( 'id' => $reg_domain->id, 'lic_key_id' => $retLic->id ) );
+							if ( false === $migrated ) {
+								SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'Domain migration failed.' ) );
+							}
 							$args = ( array(
 								'result'  => 'success',
 								'message' => 'Registered domain has been updated',
@@ -170,12 +193,20 @@ class SLM_API_Listener {
 						}
 					}
 					$fields['lic_key_id'] = $retLic->id;
-					$wpdb->insert( $reg_table, $fields );
+					if ( false === $wpdb->insert( $reg_table, $fields ) ) {
+						SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'Domain registration failed.' ) );
+					}
+					$registration_id = $wpdb->insert_id;
 
 					$slm_debug_logger->log_debug( 'Updating license key status to active.' );
 					$data    = array( 'lic_status' => 'active' );
 					$where   = array( 'id' => $retLic->id );
 					$updated = $wpdb->update( $tbl_name, $data, $where );
+					if ( false === $updated ) {
+						// Attempt to undo this registration when the status write fails.
+						$wpdb->delete( $reg_table, array( 'id' => $registration_id, 'lic_key_id' => $retLic->id ) );
+						SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'License activation failed.' ) );
+					}
 
 					$args = ( array(
 						'result'  => 'success',
@@ -236,9 +267,9 @@ class SLM_API_Listener {
 				) );
 				SLM_API_Utility::output_api_response( $args );
 			}
-			$registered_domain = trim( wp_unslash( sanitize_text_field( $_REQUEST['registered_domain'] ) ) );
-			$license_key       = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['license_key'] );
-			$slm_debug_logger->log_debug( 'License key: ' . $license_key . ' Domain: ' . $registered_domain );
+			$registered_domain = trim( wp_unslash( sanitize_text_field( $_REQUEST['registered_domain'] ?? '' ) ) );
+			$license_key       = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['license_key'] ?? '' );
+			$slm_debug_logger->log_debug( 'License request validated.' );
 
 			global $wpdb;
 			$registered_dom_table = SLM_TBL_LIC_DOMAIN;
@@ -246,6 +277,7 @@ class SLM_API_Listener {
 			$delete               = $wpdb->query( $sql_prep );
 			if ( $delete === false ) {
 				$slm_debug_logger->log_debug( 'Error - failed to delete the registered domain from the database.' );
+				SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'Domain deactivation failed.' ) );
 			} elseif ( $delete == 0 ) {
 				$args = ( array(
 					'result'     => 'error',
@@ -273,8 +305,8 @@ class SLM_API_Listener {
 			$slm_debug_logger->log_debug( 'API - license check (slm_check) request received.' );
 
 			$fields            = array();
-			$fields['lic_key'] = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['license_key'] );
-			$slm_debug_logger->log_debug( 'License key: ' . $fields['lic_key'] );
+			$fields['lic_key'] = SLM_Utility::sanitize_strip_trim_slm_text( $_REQUEST['license_key'] ?? '' );
+			$slm_debug_logger->log_debug( 'License request validated.' );
 
 			//Action hook
 			do_action( 'slm_api_listener_slm_check' );
@@ -285,9 +317,15 @@ class SLM_API_Listener {
 			$key       = $fields['lic_key'];
 			$sql_prep1 = $wpdb->prepare( "SELECT * FROM $tbl_name WHERE license_key = %s", $key );
 			$retLic    = $wpdb->get_row( $sql_prep1, OBJECT );
+			if ( $wpdb->last_error ) {
+				SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'License lookup failed.' ) );
+			}
 
 			$sql_prep2   = $wpdb->prepare( "SELECT * FROM $reg_table WHERE lic_key = %s", $key );
 			$reg_domains = $wpdb->get_results( $sql_prep2, OBJECT );
+			if ( $wpdb->last_error || ! is_array( $reg_domains ) ) {
+				SLM_API_Utility::output_api_response( array( 'result' => 'error', 'message' => 'Registration lookup failed.' ) );
+			}
 			if ( $retLic ) {//A license key exists
 				$args = apply_filters(
 					'slm_check_response_args',

@@ -1,5 +1,11 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class SLM_API_Utility {
 	/*
 	 * The args array can contain the following:
@@ -10,12 +16,13 @@ class SLM_API_Utility {
 	static function output_api_response( $args ) {
 		//Log to debug file (if enabled)
 		global $slm_debug_logger;
-		$slm_debug_logger->log_debug( 'API Response - Result: ' . $args['result'] . ' Message: ' . $args['message'] );
+		$slm_debug_logger->log_debug( 'API response: ' . ( $args['result'] === 'success' ? 'success' : 'error' ) );
 
-		$args = apply_filters( 'slm_ap_response_args', $args );//TODO - delete this (has a typo). Use the following filter instead.
+		$args = apply_filters( 'slm_ap_response_args', $args );// Preserve the historical misspelled filter for compatibility.
 		$args = apply_filters( 'slm_api_response_args', $args );
 
-		//Send response
+		//Send response; license data must not be cached.
+		nocache_headers();
 		header( 'Content-Type: application/json' );
 		echo json_encode( $args );
 		exit( 0 );
@@ -23,9 +30,9 @@ class SLM_API_Utility {
 
 	static function verify_secret_key() {
 		$slm_options         = get_option( 'slm_plugin_options' );
-		$right_secret_key    = $slm_options['lic_verification_secret'];
-		$received_secret_key = sanitize_text_field( $_REQUEST['secret_key'] );
-		if ( $received_secret_key != $right_secret_key ) {
+		$right_secret_key    = $slm_options['lic_verification_secret'] ?? '';
+		$received_secret_key = isset( $_REQUEST['secret_key'] ) && is_string( $_REQUEST['secret_key'] ) ? wp_unslash( $_REQUEST['secret_key'] ) : '';
+		if ( ! is_string( $right_secret_key ) || $right_secret_key === '' || ! hash_equals( $right_secret_key, $received_secret_key ) ) {
 			$args = ( array(
 				'result'     => 'error',
 				'message'    => 'Verification API secret key is invalid',
@@ -37,9 +44,9 @@ class SLM_API_Utility {
 
 	static function verify_secret_key_for_creation() {
 		$slm_options         = get_option( 'slm_plugin_options' );
-		$right_secret_key    = $slm_options['lic_creation_secret'];
-		$received_secret_key = sanitize_text_field( $_REQUEST['secret_key'] );
-		if ( $received_secret_key != $right_secret_key ) {
+		$right_secret_key    = $slm_options['lic_creation_secret'] ?? '';
+		$received_secret_key = isset( $_REQUEST['secret_key'] ) && is_string( $_REQUEST['secret_key'] ) ? wp_unslash( $_REQUEST['secret_key'] ) : '';
+		if ( ! is_string( $right_secret_key ) || $right_secret_key === '' || ! hash_equals( $right_secret_key, $received_secret_key ) ) {
 			$args = ( array(
 				'result'     => 'error',
 				'message'    => 'License Creation API secret key is invalid',

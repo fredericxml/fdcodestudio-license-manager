@@ -1,4 +1,10 @@
 <?php
+
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 //***** Installer *****
 global $wpdb;
 require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -54,10 +60,10 @@ update_option( 'wp_lic_mgr_db_version', WP_LICENSE_MANAGER_DB_VERSION );
 
 // Add default options
 $options = array(
-	'lic_creation_secret'     => uniqid( '', true ),
+	'lic_creation_secret'     => bin2hex( random_bytes( 32 ) ),
 	'lic_prefix'              => '',
 	'default_max_domains'     => '1',
-	'lic_verification_secret' => uniqid( '', true ),
+	'lic_verification_secret' => bin2hex( random_bytes( 32 ) ),
 	'enable_debug'            => '',
 );
 add_option( 'slm_plugin_options', $options );

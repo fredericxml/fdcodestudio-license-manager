@@ -10,6 +10,7 @@ wp-config-local.php
 *.sql.gz
 *.log
 *-log.txt
+/software-license-manager/logs/
 
 # Local installations and archives
 /wp-content/

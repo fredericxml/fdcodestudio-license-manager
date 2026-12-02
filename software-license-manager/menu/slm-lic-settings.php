@@ -1,5 +1,11 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 function wp_lic_mgr_settings_menu() {
 
 	echo '<div class="wrap">';
@@ -13,14 +19,21 @@ function wp_lic_mgr_settings_menu() {
 }
 
 function wp_lic_mgr_general_settings() {
+	if ( ! current_user_can( SLM_MANAGEMENT_PERMISSION ) ) {
+		wp_die( esc_html__( 'Permission denied.', 'slm' ) );
+	}
 
 	if ( isset( $_REQUEST['slm_reset_log'] ) ) {
 		check_admin_referer( 'slm_reset_debug_log', 'slm_reset_debug_log_nonce' );
 		//$slm_logger = new SLM_Debug_Logger();
 		global $slm_debug_logger;
-		$slm_debug_logger->reset_log_file();
-		$slm_debug_logger->reset_log_file( 'log-cron-job.txt' );
-		echo '<div id="message" class="updated fade"><p>Debug log files have been reset!</p></div>';
+		$reset = $slm_debug_logger->reset_log_file();
+		$cron_reset = $slm_debug_logger->reset_log_file( 'log-cron-job.txt' );
+		if ( $reset && $cron_reset ) {
+			echo '<div id="message" class="updated fade"><p>Debug log files have been reset!</p></div>';
+		} else {
+			echo '<div class="notice notice-error"><p>Configure a writable private SLM_DEBUG_LOG_DIR to use file logging.</p></div>';
+		}
 	}
 
 	if ( isset( $_POST['slm_save_settings'] ) ) {
@@ -31,13 +44,13 @@ function wp_lic_mgr_general_settings() {
 		$default_max_domains = filter_input( INPUT_POST, 'default_max_domains', FILTER_SANITIZE_NUMBER_INT );
 		$default_max_domains = empty( $default_max_domains ) ? 1 : $default_max_domains;
 
-		$lic_creation_secret = filter_input( INPUT_POST, 'lic_creation_secret', FILTER_SANITIZE_STRING );
+		$lic_creation_secret = filter_input( INPUT_POST, 'lic_creation_secret', FILTER_UNSAFE_RAW );
 		$lic_creation_secret = empty( $lic_creation_secret ) ? '' : sanitize_text_field( $lic_creation_secret );
 
-		$lic_prefix = filter_input( INPUT_POST, 'lic_prefix', FILTER_SANITIZE_STRING );
+		$lic_prefix = filter_input( INPUT_POST, 'lic_prefix', FILTER_UNSAFE_RAW );
 		$lic_prefix = empty( $lic_prefix ) ? '' : SLM_Utility::sanitize_strip_trim_slm_text( $lic_prefix );
 
-		$lic_verification_secret = filter_input( INPUT_POST, 'lic_verification_secret', FILTER_SANITIZE_STRING );
+		$lic_verification_secret = filter_input( INPUT_POST, 'lic_verification_secret', FILTER_UNSAFE_RAW );
 		$lic_verification_secret = empty( $lic_verification_secret ) ? '' : sanitize_text_field( $lic_verification_secret );
 
 		$curr_opts = get_option( 'slm_plugin_options' );
@@ -64,11 +77,11 @@ function wp_lic_mgr_general_settings() {
 
 	$secret_key = $options['lic_creation_secret'];
 	if ( empty( $secret_key ) ) {
-		$secret_key = uniqid( '', true );
+		$secret_key = bin2hex( random_bytes( 32 ) );
 	}
 	$secret_verification_key = $options['lic_verification_secret'];
 	if ( empty( $secret_verification_key ) ) {
-		$secret_verification_key = uniqid( '', true );
+		$secret_verification_key = bin2hex( random_bytes( 32 ) );
 	}
 	?>
 	<p>For information, updates and documentation, please visit the <a href="https://www.tipsandtricks-hq.com/software-license-manager-plugin-for-wordpress" target="_blank">License Manager Documentation</a> page.</p>
@@ -144,7 +157,7 @@ function wp_lic_mgr_general_settings() {
 							echo ' checked="checked"';}
 						?>
 						 value="1"/>
-							<p class="description">If checked, debug output will be written to log files (keep it disabled unless you are troubleshooting).</p>
+							<p class="description">If checked, debug output will be written to a private directory configured by SLM_DEBUG_LOG_DIR in wp-config.php. Keep debugging disabled unless troubleshooting.</p>
 							<br />- View debug log file by clicking <a href="<?php echo esc_attr( wp_nonce_url( 'admin.php?page=wp_lic_mgr_settings&slm_view_log=1', 'slm_view_debug_log', 'slm_view_debug_log_nonce' ) ); ?>" target="_blank">here</a>.
 							<br />- Reset debug log file by clicking <a href="<?php echo esc_attr( wp_nonce_url( 'admin.php?page=wp_lic_mgr_settings&slm_reset_log=1', 'slm_reset_debug_log', 'slm_reset_debug_log_nonce' ) ); ?>" target="_blank" onclick="return confirm('Are you sure want to reset debug log file?');">here</a>.
 						</td>

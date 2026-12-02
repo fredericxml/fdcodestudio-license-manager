@@ -1,5 +1,11 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /*
  * Contains some utility functions for the plugin.
  */
@@ -18,24 +24,63 @@ class SLM_Utility {
 		}
 
 		foreach ( $licenses as $license ) {
-			$key         = $license->license_key;
 			$expiry_date = $license->date_expiry;
-			if ( $expiry_date == '0000-00-00' ) {
-				SLM_Debug_Logger::log_debug_st( 'This key (' . $key . ") doesn't have a valid expiry date set. The expiry of this key will not be checked." );
+			if ( ! is_string( $expiry_date ) || $expiry_date === '0000-00-00' ) {
+				SLM_Debug_Logger::log_debug_st( 'License expiry date is not set; skipping record.' );
 				continue;
 			}
 
 			$today_dt  = new DateTime( $current_date );
-			$expire_dt = new DateTime( $expiry_date );
+			$expire_dt = DateTime::createFromFormat( '!Y-m-d', $expiry_date );
+			if ( ! $expire_dt || $expire_dt->format( 'Y-m-d' ) !== $expiry_date ) {
+				continue;
+			}
 			if ( $today_dt > $expire_dt ) {
 				//This key has reached the expiry. So expire this key.
-				SLM_Debug_Logger::log_debug_st( 'This key (' . $key . ') has expired. Expiry date: ' . $expiry_date . '. Setting license key status to expired.' );
+				SLM_Debug_Logger::log_debug_st( 'License has reached its expiry date.' );
 				$data    = array( 'lic_status' => 'expired' );
 				$where   = array( 'id' => $license->id );
 				$updated = $wpdb->update( $tbl_name, $data, $where );
-				do_action( 'slm_license_key_expired', $license->id );//Trigger the license expired action hook.
+				// Notify clients only when a state change has been persisted.
+				if ( 1 === $updated ) {
+					do_action( 'slm_license_key_expired', $license->id );
+				}
 			}
 		}
+	}
+
+	/**
+	 * Save license fields and matching registration keys in one SQL statement.
+	 * Use the stable license ID so changing a key cannot orphan its registrations.
+	 * Requires transactional tables for atomic persistence.
+	 *
+	 * @param int $id License row ID.
+	 * @param array $fields Validated administrative fields.
+	 * @return int|false Number of affected rows, or false on failure.
+	 */
+	static function update_license_record( $id, $fields ) {
+		global $wpdb;
+		$licenses = SLM_TBL_LICENSE_KEYS;
+		$domains = SLM_TBL_LIC_DOMAIN;
+		$columns = array( 'license_key', 'max_allowed_domains', 'lic_status', 'first_name', 'last_name', 'email', 'company_name', 'txn_id', 'manual_reset_count', 'date_created', 'date_renewed', 'date_expiry', 'product_ref', 'subscr_id', 'user_ref' );
+		if ( $id < 1 || empty( $fields['license_key'] ) || array_diff( array_keys( $fields ), $columns ) ) {
+			return false;
+		}
+		$exists = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $licenses WHERE id = %d", $id ) );
+		if ( ! $exists || $wpdb->last_error ) {
+			return false;
+		}
+		$assignments = array();
+		$values = array();
+		foreach ( $fields as $column => $value ) {
+			$assignments[] = 'l.`' . $column . '` = %s';
+			$values[] = $value;
+		}
+		$assignments[] = 'd.lic_key = %s';
+		$values[] = $fields['license_key'];
+		$values[] = $id;
+		$sql = "UPDATE $licenses l LEFT JOIN $domains d ON d.lic_key_id = l.id SET " . implode( ', ', $assignments ) . ' WHERE l.id = %d';
+		return $wpdb->query( $wpdb->prepare( $sql, $values ) );
 	}
 
 	/*

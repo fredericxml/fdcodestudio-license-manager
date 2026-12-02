@@ -1,5 +1,11 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'WP_List_Table' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 }
@@ -21,7 +27,7 @@ class WPLM_List_Licenses extends WP_List_Table {
 	}
 
 	function column_default( $item, $column_name ) {
-		return $item[ $column_name ];
+		return esc_html( (string) ( $item[ $column_name ] ?? '' ) );
 	}
 
 	function column_id( $item ) {
@@ -180,14 +186,14 @@ class WPLM_List_Licenses extends WP_List_Table {
 		 * Ordering parameters:
 		 * Parameters that are going to be used to order the result.
 		 */
-		$orderby = ! empty( $_GET['orderby'] ) ? wp_strip_all_tags( $_GET['orderby'] ) : 'id';
-		$order   = ! empty( $_GET['order'] ) ? wp_strip_all_tags( $_GET['order'] ) : 'DESC';
+		$orderby = isset( $_GET['orderby'] ) && is_string( $_GET['orderby'] ) && array_key_exists( $_GET['orderby'], $sortable ) ? $_GET['orderby'] : 'id';
+		$order = isset( $_GET['order'] ) && is_string( $_GET['order'] ) && strtoupper( $_GET['order'] ) === 'ASC' ? 'ASC' : 'DESC';
 
-		$order_str = sanitize_sql_orderby( $orderby . ' ' . $order );
+		$order_str = '`lk`.`' . $orderby . '` ' . $order;
 
 		$limit_from = ( $current_page - 1 ) * $per_page;
 
-		if ( ! empty( $_REQUEST['s'] ) ) {
+		if ( ! empty( $_REQUEST['s'] ) && is_string( $_REQUEST['s'] ) ) {
 			$search_term = trim( sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) );
 			$placeholder = '%' . $wpdb->esc_like( $search_term ) . '%';
 
@@ -221,7 +227,7 @@ class WPLM_List_Licenses extends WP_List_Table {
 			);
 
 			$found_rows_q = $wpdb->prepare(
-				"SELECT COUNT( * )
+				"SELECT COUNT( DISTINCT `lk`.`id` )
 				$after_select",
 				$placeholder,
 				$placeholder,
@@ -247,13 +253,13 @@ class WPLM_List_Licenses extends WP_List_Table {
 
 			$data = $wpdb->get_results( $q, ARRAY_A );
 
-			$found_rows_q = "SELECT COUNT( * )
+			$found_rows_q = "SELECT COUNT( DISTINCT `lk`.`id` )
 			$after_select";
 
 			$total_items = intval( $wpdb->get_var( $found_rows_q ) );
 		}
 
-		$this->items = $data;
+		$this->items = is_array( $data ) ? $data : array();
 		$this->set_pagination_args(
 			array(
 				'total_items' => $total_items,                     // WE have to calculate the total number of items.

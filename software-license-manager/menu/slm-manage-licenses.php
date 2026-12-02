@@ -1,11 +1,20 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 function wp_lic_mgr_manage_licenses_menu() {
+	if ( ! current_user_can( SLM_MANAGEMENT_PERMISSION ) ) {
+		wp_die( esc_html__( 'Permission denied.', 'slm' ) );
+	}
 	include_once 'slm-list-licenses-class.php'; // For rendering the license List Table.
 	$license_list = new WPLM_List_Licenses();
 	// Do list table form row action tasks.
 
-	$action = filter_input( INPUT_GET, 'action', FILTER_SANITIZE_STRING );
+	$action = filter_input( INPUT_GET, 'action', FILTER_UNSAFE_RAW );
 
 	if ( ! empty( $action ) ) {
 		$id = filter_input( INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT );
@@ -27,7 +36,7 @@ function wp_lic_mgr_manage_licenses_menu() {
 			break;
 	}
 
-	$page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_STRING );
+	$page = filter_input( INPUT_GET, 'page', FILTER_UNSAFE_RAW );
 	$page = empty( $page ) ? '' : $page;
 
 	// Fetch, prepare, sort, and filter our data...

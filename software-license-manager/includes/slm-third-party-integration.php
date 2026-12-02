@@ -1,5 +1,11 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /* * ********************************* */
 /* * * WP eStore Plugin Integration ** */
 /* * ********************************* */
@@ -31,14 +37,14 @@ function slm_handle_estore_email_body_filter( $body, $payment_data, $cart_items 
 		}
 		$slm_debug_logger->log_debug( 'License Manager - Item Number: ' . $prod_id . ', Quantity: ' . $quantity . ', Item Name: ' . $item_name );
 
-		$retrieved_product = $wpdb->get_row( "SELECT * FROM $products_table_name WHERE id = '$prod_id'", OBJECT );
+		$retrieved_product = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $products_table_name WHERE id = %s", $prod_id ), OBJECT );
 		$package_product   = eStore_is_package_product( $retrieved_product );
 		if ( $package_product ) {
 			$slm_debug_logger->log_debug( 'Checking license key generation for package/bundle product.' );
 			$product_ids = explode( ',', $retrieved_product->product_download_url );
 			foreach ( $product_ids as $id ) {
 				$id                                = trim( $id );
-				$retrieved_product_for_specific_id = $wpdb->get_row( "SELECT * FROM $products_table_name WHERE id = '$id'", OBJECT );
+				$retrieved_product_for_specific_id = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $products_table_name WHERE id = %s", $id ), OBJECT );
 				//$slm_data .= slm_estore_check_and_generate_key($retrieved_product_for_specific_id, $payment_data, $cart_items, $item_name);
 				$slm_data .= slm_estore_check_and_create_key_for_qty( $retrieved_product_for_specific_id, $payment_data, $cart_items, $item_name, $quantity );
 			}
@@ -68,7 +74,7 @@ function slm_estore_check_and_generate_key( $retrieved_product, $payment_data, $
 		$slm_debug_logger->log_debug( 'Need to create a license key for this product (' . $retrieved_product->id . ')' );
 		$slm_key      = slm_estore_create_license( $retrieved_product, $payment_data, $cart_items, $item_name );
 		$license_data = "\n" . __( 'Item Name: ', 'slm' ) . $retrieved_product->name . ' - ' . __( 'License Key: ', 'slm' ) . $slm_key;
-		$slm_debug_logger->log_debug( 'Liense data: ' . $license_data );
+		$slm_debug_logger->log_debug( 'License data prepared for the transaction.' );
 		$license_data = apply_filters( 'slm_estore_item_license_data', $license_data );
 	}
 	return $license_data;
@@ -86,7 +92,7 @@ function slm_estore_create_license( $retrieved_product, $payment_data, $cart_ite
 
 	//Lets check any product specific configuration.
 	$prod_id      = $retrieved_product->id;
-	$product_meta = $wpdb->get_row( "SELECT * FROM $product_meta_table_name WHERE prod_id = '$prod_id' AND meta_key='slm_max_allowed_domains'", OBJECT );
+	$product_meta = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $product_meta_table_name WHERE prod_id = %s AND meta_key='slm_max_allowed_domains'", $prod_id ), OBJECT );
 	if ( $product_meta ) {
 		//Found product specific SLM config data.
 		$max_domains = $product_meta->meta_value;
@@ -94,7 +100,7 @@ function slm_estore_create_license( $retrieved_product, $payment_data, $cart_ite
 		//Use the default value from settings (the $max_domains variable contains the default value already).
 	}
 	//Lets check if any product specific expiry date is set
-	$product_meta = $wpdb->get_row( "SELECT * FROM $product_meta_table_name WHERE prod_id = '$prod_id' AND meta_key='slm_date_of_expiry'", OBJECT );
+	$product_meta = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $product_meta_table_name WHERE prod_id = %s AND meta_key='slm_date_of_expiry'", $prod_id ), OBJECT );
 	if ( $product_meta ) {
 		//Found product specific SLM config data.
 		$num_days_before_expiry = $product_meta->meta_value;
@@ -111,7 +117,7 @@ function slm_estore_create_license( $retrieved_product, $payment_data, $cart_ite
 
         //Create the fields array
 	$fields                        = array();
-	$fields['license_key']         = uniqid( $lic_key_prefix );
+	$fields['license_key']         = apply_filters( 'slm_generate_license_key', $lic_key_prefix . bin2hex( random_bytes( 16 ) ) );
 	$fields['lic_status']          = 'pending';
 	$fields['first_name']          = $payment_data['first_name'];
 	$fields['last_name']           = $payment_data['last_name'];
@@ -131,7 +137,7 @@ function slm_estore_create_license( $retrieved_product, $payment_data, $cart_ite
 	$tbl_name = SLM_TBL_LICENSE_KEYS;
 	$result   = $wpdb->insert( $tbl_name, $fields );
 	if ( ! $result ) {
-		$slm_debug_logger->log_debug( 'Notice! initial database table insert failed on license key table (User Email: ' . $fields['email'] . '). Trying again by converting charset', true );
+		$slm_debug_logger->log_debug( 'Initial license insert failed. Retrying with converted charset.', true );
 		//Convert the default PayPal IPN charset to UTF-8 format
 		$first_name             = mb_convert_encoding( $fields['first_name'], 'UTF-8', 'windows-1252' );
 		$fields['first_name']   = esc_sql( $first_name );
@@ -174,7 +180,7 @@ function slm_estore_product_configuration_html( $product_config_html, $prod_id )
 		//Existing product edit
 
 		//Retrieve the max domain value
-		$product_meta = $wpdb->get_row( "SELECT * FROM $product_meta_table_name WHERE prod_id = '$prod_id' AND meta_key='slm_max_allowed_domains'", OBJECT );
+		$product_meta = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $product_meta_table_name WHERE prod_id = %s AND meta_key='slm_max_allowed_domains'", $prod_id ), OBJECT );
 		if ( $product_meta ) {
 			$slm_max_allowed_domains = $product_meta->meta_value;
 		} else {
@@ -182,7 +188,7 @@ function slm_estore_product_configuration_html( $product_config_html, $prod_id )
 		}
 
 		//Retrieve the expiry date value
-		$product_meta = $wpdb->get_row( "SELECT * FROM $product_meta_table_name WHERE prod_id = '$prod_id' AND meta_key='slm_date_of_expiry'", OBJECT );
+		$product_meta = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $product_meta_table_name WHERE prod_id = %s AND meta_key='slm_date_of_expiry'", $prod_id ), OBJECT );
 		if ( $product_meta ) {
 			$slm_date_of_expiry = $product_meta->meta_value;
 		} else {
@@ -238,13 +244,13 @@ function slm_estore_product_updated( $prod_dat_array, $prod_id ) {
 	$product_meta_table_name = WP_ESTORE_PRODUCTS_META_TABLE_NAME;
 
 	//Find the existing value for the max domains field (for the given product)
-	$product_meta = $wpdb->get_row( "SELECT * FROM $product_meta_table_name WHERE prod_id = '$prod_id' AND meta_key='slm_max_allowed_domains'", OBJECT );
+	$product_meta = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $product_meta_table_name WHERE prod_id = %s AND meta_key='slm_max_allowed_domains'", $prod_id ), OBJECT );
 	if ( $product_meta ) {
 		//Found existing value so lets update it
 		//Better to do specific update (so the other meta values for example "download_limit_count" doesn't get set to empty).
 		$meta_key_name = 'slm_max_allowed_domains';
 		$meta_value    = $prod_dat_array['slm_max_allowed_domains'];
-		$update_db_qry = "UPDATE $product_meta_table_name SET meta_value='$meta_value' WHERE prod_id='$prod_id' AND meta_key='$meta_key_name'";
+		$update_db_qry = $wpdb->prepare( "UPDATE $product_meta_table_name SET meta_value=%s WHERE prod_id=%s AND meta_key=%s", $meta_value, $prod_id, $meta_key_name );
 		$results       = $wpdb->query( $update_db_qry );
 
 	} else {
@@ -257,13 +263,13 @@ function slm_estore_product_updated( $prod_dat_array, $prod_id ) {
 	}
 
 	//Find the existing value for the expiry date field (for the given product)
-	$product_meta = $wpdb->get_row( "SELECT * FROM $product_meta_table_name WHERE prod_id = '$prod_id' AND meta_key='slm_date_of_expiry'", OBJECT );
+	$product_meta = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $product_meta_table_name WHERE prod_id = %s AND meta_key='slm_date_of_expiry'", $prod_id ), OBJECT );
 	if ( $product_meta ) {
 		//Found existing value so lets update it
 		//Better to do specific update (so the other meta values for example "download_limit_count" doesn't get set to empty).
 		$meta_key_name = 'slm_date_of_expiry';
 		$meta_value    = $prod_dat_array['slm_date_of_expiry'];
-		$update_db_qry = "UPDATE $product_meta_table_name SET meta_value='$meta_value' WHERE prod_id='$prod_id' AND meta_key='$meta_key_name'";
+		$update_db_qry = $wpdb->prepare( "UPDATE $product_meta_table_name SET meta_value=%s WHERE prod_id=%s AND meta_key=%s", $meta_value, $prod_id, $meta_key_name );
 		$results       = $wpdb->query( $update_db_qry );
 
 	} else {
@@ -328,7 +334,7 @@ function handle_emember_show_slm_license_key( $args ){
 
     if ( $record ){
         $license_key = $record->license_key;
-        $output .= '<div class="emember_slm_license_key">Your license key is: ' . $license_key . '</div>';
+        $output .= '<div class="emember_slm_license_key">Your license key is: ' . esc_html( $license_key ) . '</div>';
     } else {
         //Could not find a record
         $output .= '<div class="emember_slm_license_key_not_found">Could not find a key for your account.</div>';

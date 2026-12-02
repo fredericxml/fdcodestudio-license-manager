@@ -1,5 +1,11 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class SLM_Init_Time_Tasks {
 
 	function __construct() {
@@ -10,6 +16,9 @@ class SLM_Init_Time_Tasks {
 
 		//View debug log
 		if ( ! empty( $_REQUEST['slm_view_log'] ) ) {
+			if ( ! current_user_can( SLM_MANAGEMENT_PERMISSION ) ) {
+				wp_die( esc_html__( 'Permission denied.', 'slm' ) );
+			}
 			check_admin_referer( 'slm_view_debug_log', 'slm_view_debug_log_nonce' );
 			SLM_Debug_Logger::get_instance()->view_log();
 		}

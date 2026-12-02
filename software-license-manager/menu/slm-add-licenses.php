@@ -1,7 +1,27 @@
 <?php
 
+// Modified for Winter Glow by FD Code Studio; security and integration revision: 2026-12-01.
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Return an unslashed scalar from the license editor form.
+ *
+ * @param string $name Form field name.
+ * @return string
+ */
+function slm_license_form_value( $name ) {
+	return isset( $_POST[$name] ) && is_string( $_POST[$name] ) ? wp_unslash( $_POST[$name] ) : '';
+}
+
 function wp_lic_mgr_add_licenses_menu() {
+	if ( ! current_user_can( SLM_MANAGEMENT_PERMISSION ) ) {
+		wp_die( esc_html__( 'Permission denied.', 'slm' ) );
+	}
 	global $wpdb;
+	$errors = '';
 	// initialise some variables.
 	$id                      = '';
 	$license_key             = '';
@@ -31,10 +51,16 @@ function wp_lic_mgr_add_licenses_menu() {
 	// If product is being edited, grab current product info.
 	if ( isset( $_GET['edit_record'] ) ) {
 		$errors         = '';
-		$id             = intval( $_GET['edit_record'] );
+		$id             = is_string( $_GET['edit_record'] ) ? filter_var( $_GET['edit_record'], FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) ) : false;
+		if ( false === $id ) {
+			wp_die( esc_html__( 'Invalid license record ID.', 'slm' ) );
+		}
 		$lk_table       = SLM_TBL_LICENSE_KEYS;
 		$sql_prep       = $wpdb->prepare( "SELECT * FROM $lk_table WHERE id = %s", $id );
 		$record         = $wpdb->get_row( $sql_prep, OBJECT );
+		if ( ! $record || $wpdb->last_error ) {
+			wp_die( esc_html__( 'License record not found.', 'slm' ) );
+		}
 		$license_key    = $record->license_key;
 		$max_domains    = $record->max_allowed_domains;
 		$license_status = $record->lic_status;
@@ -59,22 +85,22 @@ function wp_lic_mgr_add_licenses_menu() {
 
 		do_action( 'slm_add_edit_interface_save_submission' );
 
-		// TODO - do some validation.
-		$license_key    = sanitize_text_field( $_POST['license_key'] );
-		$max_domains    = intval( $_POST['max_allowed_domains'] );
-		$license_status = sanitize_text_field( $_POST['lic_status'] );
-		$first_name     = sanitize_text_field( $_POST['first_name'] );
-		$last_name      = sanitize_text_field( $_POST['last_name'] );
-		$email          = sanitize_email( $_POST['email'] );
-		$company_name   = sanitize_text_field( $_POST['company_name'] );
-		$txn_id         = sanitize_text_field( $_POST['txn_id'] );
-		$reset_count    = sanitize_text_field( $_POST['manual_reset_count'] );
-		$created_date   = sanitize_text_field( $_POST['date_created'] );
-		$renewed_date   = sanitize_text_field( $_POST['date_renewed'] );
-		$expiry_date    = sanitize_text_field( $_POST['date_expiry'] );
-		$product_ref    = sanitize_text_field( $_POST['product_ref'] );
-		$subscr_id      = sanitize_text_field( $_POST['subscr_id'] );
-                $user_ref       = sanitize_text_field( $_POST['user_ref'] );
+		// Normalize scalar form fields before validating the license record.
+		$license_key    = sanitize_text_field( slm_license_form_value( 'license_key' ) );
+		$max_domains    = intval( slm_license_form_value( 'max_allowed_domains' ) );
+		$license_status = sanitize_text_field( slm_license_form_value( 'lic_status' ) );
+		$first_name     = sanitize_text_field( slm_license_form_value( 'first_name' ) );
+		$last_name      = sanitize_text_field( slm_license_form_value( 'last_name' ) );
+		$email          = sanitize_email( slm_license_form_value( 'email' ) );
+		$company_name   = sanitize_text_field( slm_license_form_value( 'company_name' ) );
+		$txn_id         = sanitize_text_field( slm_license_form_value( 'txn_id' ) );
+		$reset_count    = sanitize_text_field( slm_license_form_value( 'manual_reset_count' ) );
+		$created_date   = sanitize_text_field( slm_license_form_value( 'date_created' ) );
+		$renewed_date   = sanitize_text_field( slm_license_form_value( 'date_renewed' ) );
+		$expiry_date    = sanitize_text_field( slm_license_form_value( 'date_expiry' ) );
+		$product_ref    = sanitize_text_field( slm_license_form_value( 'product_ref' ) );
+		$subscr_id      = sanitize_text_field( slm_license_form_value( 'subscr_id' ) );
+                $user_ref       = sanitize_text_field( slm_license_form_value( 'user_ref' ) );
 
 		if ( empty( $created_date ) ) {
 			$created_date = $current_date;
@@ -104,36 +130,57 @@ function wp_lic_mgr_add_licenses_menu() {
 		$fields['subscr_id']           = $subscr_id;
     $fields['user_ref']            = $user_ref;
 
-		$id   = isset( $_POST['edit_record'] ) ? intval( $_POST['edit_record'] ) : '';
+		$id = '';
+		if ( isset( $_POST['edit_record'] ) ) {
+			$id = filter_var( slm_license_form_value( 'edit_record' ), FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+			if ( false === $id ) {
+				$errors .= __( 'Invalid license record ID.', 'slm' );
+			}
+		}
 		$data = array(
 			'row_id' => $id,
 			'key'    => $license_key,
       'fields' => $fields
 		);
 
-    $lk_table = SLM_TBL_LICENSE_KEYS;
-    if ( empty( $id ) ) {// Insert into database.
-      $result = $wpdb->insert( $lk_table, $fields );
-      $id     = $wpdb->insert_id;
-      if ( false === $result ) {
-        $errors .= __( 'Record could not be inserted into the database!', 'slm' );
-      }
-    } else { // Update record.
-      do_action( 'slm_add_edit_interface_before_update_record', $data );
-
-      $do_query = false;
-      $do_query = apply_filters( 'slm_do_query_update_license_data', $do_query );
-      if ( $do_query ) {
-        $where   = array( 'id' => $id );
-        $updated = $wpdb->update( $lk_table, $fields, $where );
-        if ( false === $updated ) {
-          // TODO - log error.
-          $errors .= __( 'Update of the license key table failed!', 'slm' );
-        }
-      } else {
-        $errors .= __( 'Update of the license key table was not conducted!', 'slm' );
-      }
-    }
+		$lk_table = SLM_TBL_LICENSE_KEYS;
+		// Check the license key and dates before changing either table.
+		if ( $license_key === '' || strlen( $license_key ) > 255 || $max_domains < 1 ||
+			! in_array( $license_status, array( 'pending', 'active', 'blocked', 'expired' ), true ) ) {
+			$errors .= __( 'Invalid license key, status, or domain limit.', 'slm' );
+		}
+		foreach ( array( $created_date, $renewed_date, $expiry_date ) as $date ) {
+			if ( $date === '0000-00-00' ) {
+				continue; // Legacy unset date.
+			}
+			$parsed = preg_match( '/^\d{4}-\d{2}-\d{2}$/D', $date ) ? DateTime::createFromFormat( '!Y-m-d', $date ) : false;
+			if ( ! $parsed || $parsed->format( 'Y-m-d' ) !== $date ) {
+				$errors .= __( 'Invalid license date.', 'slm' );
+				break;
+			}
+		}
+		$duplicate = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $lk_table WHERE license_key = %s AND id <> %d LIMIT 1", $license_key, (int) $id ) );
+		if ( $duplicate || $wpdb->last_error ) {
+			$errors .= __( 'License key is already used or could not be verified.', 'slm' );
+		}
+		if ( empty( $errors ) ) {
+			if ( empty( $id ) ) { // Insert into database.
+				$result = $wpdb->insert( $lk_table, $fields );
+				$id = $wpdb->insert_id;
+				if ( false === $result ) {
+					$errors .= __( 'Record could not be inserted into the database!', 'slm' );
+				}
+			} else { // Update record.
+				do_action( 'slm_add_edit_interface_before_update_record', $data );
+				if ( ! apply_filters( 'slm_do_query_update_license_data', true ) ) {
+					$errors .= __( 'License update was rejected.', 'slm' );
+				} elseif ( false === SLM_Utility::update_license_record( $id, $fields ) ) {
+					$errors .= __( 'Update of the license key table failed!', 'slm' );
+				} else {
+					do_action( 'slm_add_edit_interface_after_update_record', $data );
+				}
+			}
+		}
 
     if ( empty( $errors ) ) {
       $message = 'Record successfully saved!';
@@ -217,9 +264,9 @@ function wp_lic_mgr_add_licenses_menu() {
 						// Auto generate unique key.
 						$lic_key_prefix = $slm_options['lic_prefix'];
 						if ( ! empty( $lic_key_prefix ) ) {
-							$license_key = uniqid( $lic_key_prefix );
+							$license_key = $lic_key_prefix . bin2hex( random_bytes( 16 ) );
 						} else {
-							$license_key = uniqid();
+							$license_key = bin2hex( random_bytes( 16 ) );
 						}
             $license_key = apply_filters( 'slm_generate_license_key', $license_key );
 					}
@@ -423,8 +470,8 @@ function wp_lic_mgr_add_licenses_menu() {
 					return false;
 				}
 
-				$msg.addClass( 'success' ).html( '<?php echo esc_js( __( 'Deleted', 'slm' ) ); ?>' );
-        console.log(data);
+				$msg.removeClass( 'error' ).addClass( 'success' ).html( '<?php echo esc_js( __( 'Deleted', 'slm' ) ); ?>' );
+
         
 				var $tr = $link.parents( 'tr:first' );
 				$tr.fadeOut( 'fast', function() {
@@ -449,10 +496,10 @@ function wp_lic_mgr_add_licenses_menu() {
 			});
 
 			function slmDeleteDomainError(data) {
-        $msg.addClass( 'error' ).html( '<?php echo esc_js( __( 'Failed', 'slm' ) ); ?>' );
+        $msg.removeClass( 'success' ).addClass( 'error' ).text( data && data.message ? data.message : '<?php echo esc_js( __( 'Failed', 'slm' ) ); ?>' );
 				jQuery($spinner).remove();
 				jQuery($link).show();
-        console.log(data);
+
 			}
 
 		}); // click event.
